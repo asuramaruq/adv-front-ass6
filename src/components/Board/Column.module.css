@@ -1,0 +1,105 @@
+.column {
+  background-color: #ebecf0;
+  border-radius: 8px;
+  min-width: 280px;
+  max-width: 280px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 150px);
+  flex-shrink: 0;
+}
+
+.columnHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.columnTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #172b4d;
+}
+
+.taskCount {
+  font-weight: normal;
+  color: #6b778c;
+  margin-left: 8px;
+}
+
+.columnDeleteBtn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #6b778c;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.columnDeleteBtn:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #eb5a46;
+}
+
+.columnTasks {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.addTaskBtn {
+  width: 100%;
+  padding: 10px;
+  background-color: transparent;
+  border: none;
+  border-radius: 4px;
+  color: #6b778c;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.addTaskBtn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #172b4d;
+}
+
+.addTaskForm {
+  background-color: white;
+  padding: 12px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.taskInput,
+.taskTextarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #dfe1e6;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-family: inherit;
+}
+
+.taskInput:focus,
+.taskTextarea:focus {
+  outline: none;
+  border-color: #0079bf;
+}
+
+.taskTextarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.formButtons {
+  display: flex;
+  gap: 8px;
+}

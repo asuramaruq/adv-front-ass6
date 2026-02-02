@@ -1,0 +1,75 @@
+.board {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.boardHeader {
+  text-align: center;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.boardHeader h1 {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.boardStats {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.boardColumns {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  align-items: flex-start;
+}
+
+.addColumnContainer {
+  min-width: 280px;
+  flex-shrink: 0;
+}
+
+.addColumnBtn {
+  width: 100%;
+  padding: 12px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.addColumnBtn:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.addColumnForm {
+  background-color: #ebecf0;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.columnInput {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #dfe1e6;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.columnInput:focus {
+  outline: none;
+  border-color: #0079bf;
+}
+
+.formButtons {
+  display: flex;
+  gap: 8px;
+}

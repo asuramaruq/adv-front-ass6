@@ -1,0 +1,411 @@
+/* ===========================================
+   STEPPER COMPONENT STYLES
+   Optimized for Core Web Vitals (LCP/CLS)
+   =========================================== */
+
+/* Base Stepper Container */
+.stepper {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===========================================
+   PROGRESS INDICATOR STYLES
+   =========================================== */
+
+.stepper-progress {
+  display: flex;
+  margin-bottom: 32px;
+}
+
+.stepper-progress--horizontal {
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.stepper-progress--vertical {
+  flex-direction: column;
+}
+
+/* Progress Item */
+.stepper-progress-item {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.stepper-progress--vertical .stepper-progress-item {
+  flex-direction: row;
+  align-items: flex-start;
+  padding-bottom: 24px;
+}
+
+/* Progress Button (clickable indicator) */
+.stepper-progress-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  text-align: left;
+}
+
+.stepper-progress-button:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.stepper-progress-button:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.stepper-progress-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Step Number/Icon Indicator - Fixed size to prevent CLS */
+.stepper-progress-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.stepper-progress-item--active .stepper-progress-indicator {
+  background-color: #667eea;
+  color: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+.stepper-progress-item--completed .stepper-progress-indicator {
+  background-color: #10b981;
+  color: white;
+}
+
+/* Checkmark icon */
+.stepper-checkmark {
+  width: 20px;
+  height: 20px;
+}
+
+/* Labels */
+.stepper-progress-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stepper-progress-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.stepper-progress-item--active .stepper-progress-title {
+  color: #667eea;
+}
+
+.stepper-progress-item--completed .stepper-progress-title {
+  color: #10b981;
+}
+
+.stepper-progress-description {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Connector Line */
+.stepper-connector {
+  flex: 1;
+  height: 2px;
+  background-color: #e2e8f0;
+  margin: 0 8px;
+  transition: background-color 0.3s ease;
+}
+
+.stepper-connector--completed {
+  background-color: #10b981;
+}
+
+/* ===========================================
+   STEP CONTENT STYLES
+   =========================================== */
+
+.stepper-steps {
+  min-height: 200px; /* Reserve space to prevent CLS */
+}
+
+.stepper-step-content {
+  animation: fadeIn 0.3s ease;
+  padding: 24px;
+  background-color: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===========================================
+   NAVIGATION STYLES
+   =========================================== */
+
+.stepper-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.stepper-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.stepper-nav-btn:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.stepper-nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.stepper-nav-btn--prev {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.stepper-nav-btn--prev:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+
+.stepper-nav-btn--next {
+  background-color: #667eea;
+  color: white;
+  margin-left: auto;
+}
+
+.stepper-nav-btn--next:hover:not(:disabled) {
+  background-color: #5a67d8;
+}
+
+.stepper-nav-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===========================================
+   FORM STYLES (for demo)
+   =========================================== */
+
+.step-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.step-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.step-form-label--required::after {
+  content: ' *';
+  color: #ef4444;
+}
+
+.step-form-input,
+.step-form-select,
+.step-form-textarea {
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.step-form-input:focus,
+.step-form-select:focus,
+.step-form-textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.step-form-input::placeholder {
+  color: #94a3b8;
+}
+
+.step-form-textarea {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.step-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* Summary styles */
+.step-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-summary-section {
+  background-color: white;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.step-summary-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #667eea;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.step-summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.step-summary-item:not(:last-child) {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.step-summary-label {
+  color: #64748b;
+}
+
+.step-summary-value {
+  color: #334155;
+  font-weight: 500;
+}
+
+/* Success message */
+.step-success {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.step-success-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #10b981;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  animation: scaleIn 0.3s ease;
+}
+
+.step-success-icon svg {
+  width: 40px;
+  height: 40px;
+  color: white;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.step-success-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.step-success-message {
+  font-size: 16px;
+  color: #64748b;
+}
+
+/* ===========================================
+   ACCESSIBILITY
+   =========================================== */
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .stepper-step-content,
+  .stepper-progress-indicator,
+  .stepper-connector,
+  .stepper-nav-btn,
+  .step-success-icon {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .step-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stepper-progress--horizontal {
+    flex-direction: column;
+  }
+
+  .stepper-connector {
+    display: none;
+  }
+}

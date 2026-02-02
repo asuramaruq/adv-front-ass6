@@ -1,0 +1,178 @@
+/* ===========================================
+   GLOBAL STYLES - Optimized for Core Web Vitals
+   =========================================== */
+
+/* CSS Reset with performance considerations */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Optimize rendering */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Reduce CLS by setting scroll behavior */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  /* Prevent layout shift */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Set explicit dimensions to prevent CLS */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Ensure inputs inherit font */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ===========================================
+   APP STYLES
+   =========================================== */
+
+.app {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Navigation tabs */
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.app-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.app-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.app-nav-btn--active {
+  background-color: white;
+  color: #667eea;
+  border-color: white;
+}
+
+.app-nav-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.app-nav-btn--active .app-nav-badge {
+  background-color: #667eea;
+  color: white;
+}
+
+/* Stepper container */
+.stepper-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.stepper-demo {
+  width: 100%;
+}
+
+/* ===========================================
+   BUTTON STYLES
+   =========================================== */
+
+.btn-primary {
+  background-color: #5aac44;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #519839;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #6b778c;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* ===========================================
+   LOADING STATES - Prevent CLS
+   =========================================== */
+
+.loading-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Reserved space for dynamic content to prevent CLS */
+.board-placeholder {
+  min-height: 400px;
+}
+
+.stepper-placeholder {
+  min-height: 500px;
+}
